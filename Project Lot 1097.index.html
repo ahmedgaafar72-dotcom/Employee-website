@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Data Website</title>
+    <style>
+        /* Basic CSS for styling the form, table, search bar, and messages */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .password-form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .password-form input[type="password"] {
+            padding: 10px;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .password-form button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .search-container input {
+            padding: 10px;
+            width: 50%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #e9e9e9;
+        }
+        .hidden {
+            display: none;
+        }
+        .error-message {
+            color: red;
+            text-align: center;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="password-form">
+        <h2></h2>
+        <form id="passwordForm">
+            <input type="password" id="passwordInput" placeholder="Enter password..." required>
+            <button type="submit">Submit</button>
+        </form>
+        <p id="errorMessage" class="error-message hidden">Incorrect password. Please try again.</p>
+    </div>
+    
+    <div id="mainContent" class="hidden">  <!-- Main content starts hidden -->
+        <h1>Employee Data</h1>
+        
+        <div class="search-container">
+            <label for="searchInput">Search Employees:</label>
+            <input type="text" id="searchInput" placeholder="Type to search...">
+        </div>
+        
+        <table id="employeeTable">
+            <thead>
+                <tr>
+                    <th>S.N</th>
+                    <th>Code</th>
+                    <th>Department</th>
+                    <th>Name</th>               
+                    <th>Position</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                 <td>1</td> 
+                 <td>001</td>                 
+                <td>Top Management</td>
+                <td>Osama Shawqat</td>
+                <td>Sector Director</td>
+                <td>osama.shawqat@arabcont.com</td>
+                <td>01118893991</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>002</td>                
+                <td>Top Management</td>
+                <td>Ahmed Barakat</td>
+                <td>Project Director</td>
+                <td>ahmed.barakat@arabcont.com</td>
+                <td>01008388051</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>003</td>               
+                <td>Top Management</td>
+                <td>Mahmoud Tawfik</td>
+                <td>Deputy Project Director</td>
+                <td>mahmoud.Tawfik@arabcont.com</td>
+                <td>01227482915</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>004</td>                
+                <td>Top Management</td>
+                <td>Mohamed Mabrouk</td>
+                <td>Deputy Project Director</td>
+                <td>m.mabrouk@gharably.com</td>
+                <td>01022247548</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>005</td>
+                <td>Top Management</td>
+                <td>Ahmed El-Bialy</td>
+                <td>Deputy Project Director</td>
+                <td>ahmed.bealy@abnaasinai-cont.com</td>
+                <td>01011889860</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>006</td>
+                <td>Finance</td>
+                <td>Mohamed Mostafa</td>
+                <td>Finance Manager</td>
+                <td>Mohamed.1311969@gmail.com</td>
+                <td>01030334366</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>007</td>
+                <td>Equipment</td>
+                <td>Khaled Badawy</td>
+                <td>Equipment Manager</td>
+                <td>khaledbadawy@gmail.com</td>
+                <td>01005017012</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>008</td>
+                <td>Commercial</td>
+                <td>Ayman El-Gamal</td>
+                <td>Commercial Manager</td>
+                <td>eyman_ama@yahoo.com</td>
+                <td>01227452913</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>009</td>
+                <td>Contracts</td>
+                <td>Tamer El-Shendidy</td>
+                <td>Contracts Manager</td>
+                <td>Tamer.elshendidy@ abnaasinai-const.com</td>
+                <td>01222101216</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>0010</td>
+                <td>T.O</td>
+                <td>Toqa Adel</td>
+                <td>Technical Office</td>
+                <td>toka.adel@gharably.com</td>
+                <td>01004317475</td>
+            </tr>
+                <td>11</td>
+                <td>0011</td>
+                <td>QC</td>
+                <td>Abdo Attwa</td>
+                <td>Quality Control Engineer</td>
+                <td>abdo.atawy87@yahoo.com</td>
+                <td>01203390442</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>0012</td>
+                <td>HR</td>
+                <td>Mohamed Zekri</td>
+                <td>Human Resources Manager</td>
+                <td>Mohamed.Sadek@abnaasinai-const.com</td>
+                <td>01028399479</td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td>0013</td>
+                <td>Security</td>
+                <td>Mohamed El-Sisi</td>
+                <td>Security Manager</td>
+                <td>Mohamed.hassan@ abnaasinai-const.com</td>
+                <td>01023813193</td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td>0014</td>
+                <td>DC</td>
+                <td>Mohamed Saad</td>
+                <td>Document Controller Team Leader</td>
+                <td>msaadhagag@gmail.com</td>
+                <td>01012000485</td>
+            </tr>
+            <tr>
+                <td>15</td>
+                <td>0015</td>
+                <td>DC</td>
+                <td>Ahmed Gaafar</td>
+                <td>Senior Document Controller</td>
+                <td>ahmedgaafar72@gmail.com</td>
+                <td>01205000484</td>
+            </tr>
+            <tr>
+                <td>16</td>
+                <td>0016</td>
+                <td>DC</td>
+                <td>Ahmed Mokhtar</td>
+                <td>Document Controller Specialist</td>
+                <td>ahmedmabada123@gmail.com</td>
+                <td>01095699742</td>
+            </tr>
+            <tr>
+                <td>17</td>
+                <td>0017</td>
+                <td>Planning</td>
+                <td>Yasser Soliman</td>
+                <td>Planning Manager</td>
+                <td>yasser.m@gharably.com</td>
+                <td>01033078533</td>
+            </tr>
+            <tr>
+                <td>18</td>
+                <td>0018</td>
+                <td>Planning</td>
+                <td>Mostafa Amgad</td>
+                <td>Planning Engineer</td>
+                <td>mostafaamgad29@gmail.com</td>
+                <td>01034211848</td>
+            </tr>
+            <tr>
+                <td>19</td>
+                <td>0019</td>
+                <td>Planning</td>
+                <td>Ahmed Mostafa</td>
+                <td>Planning Engineer</td>
+                <td>e.ahmed.mostafa@gharably.com</td>
+                <td>01098213053</td>
+            </tr>
+            <tr>
+                <td>20</td>
+                <td>0020</td>
+                <td>T.O</td>
+                <td>Ahmed Magdy</td>
+                <td>Technical Office Engineer</td>
+                <td>engahmedmagdy4137@gmail.com</td>
+                <td>01096672281</td>
+            </tr>
+            <tr>
+                <td>21</td>
+                <td>0021</td>
+                <td>HR</td>
+                <td>Ahmed Ismaiel</td>
+                <td>Payroll Team Leader</td>
+                <td>E.ahmedis16822@gmail.com</td>
+                <td>01061320856</td>
+            </tr>         
+            <tr>
+                <td>22</td>
+                <td>0022</td>
+                <td>HR</td>
+                <td>Hazem Mahmoud</td>
+                <td>Human Resources Specialist</td>
+                <td>hazemmahmoud.hr@gmail.com</td>
+                <td>01003213862</td>
+            </tr>
+            <tr>
+                <td>23</td>
+                <td>0023</td>
+                <td>Administration</td>
+                <td>Mohamed Gomaa</td>
+                <td>Administrator</td>
+                <td>e.mohamedgomaa29798@gmail.com</td>
+                <td>01003176686</td>
+            </tr>
+            <tr>
+                <td>24</td>
+                <td>0024</td>
+                <td>Administration</td>
+                <td>Diaa Abdel Moneim</td>
+                <td>Adminstration Manager</td>
+                <td>diaa.abdelmoneam@gharably.com</td>
+                <td>01225175106</td>
+            </tr>
+            <tr>
+                <td>25</td>
+                <td>0025</td>
+                <td>T.O</td>
+                <td>Amr Hussein Derhab</td>
+                <td>Technical Office Engineer</td>
+                <td>amr.derhab@gharably.com</td>
+                <td>01009437725</td>
+            </tr>
+            <tr>
+                <td>26</td>
+                <td>0026</td>
+                <td>QC</td>
+                <td>Mostafa Ahmed Elneqedy</td>
+                <td>Quality Control Manager</td>
+                <td>Mostafaelnkedy@yahoo.com</td>
+                <td>01117507500</td>
+            </tr>
+                </tr>
+            </tbody>
+        </table>
+        
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const searchInput = document.getElementById('searchInput');
+                const table = document.getElementById('employeeTable');
+                const rows = table.querySelectorAll('tbody tr');
+                
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = searchInput.value.toLowerCase();
+                    rows.forEach(row => {
+                        const cells = row.querySelectorAll('td');
+                        let rowText = '';
+                        cells.forEach(cell => {
+                            rowText += cell.textContent.toLowerCase() + ' ';
+                        });
+                        if (rowText.includes(searchTerm)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        </script>
+        
+        <p style="text-align: center;">This website is password-protected. Use the search bar to filter employees.</p>
+    </div>
+    
+    <script>
+        // JavaScript for password form handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('passwordForm');
+            const errorMessage = document.getElementById('errorMessage');
+            const mainContent = document.getElementById('mainContent');
+            const correctPassword = 'Mam@1927300$';  // Change this to your desired password
+            
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();  // Prevent the form from reloading the page
+                const enteredPassword = document.getElementById('passwordInput').value;
+                
+                if (enteredPassword === correctPassword) {
+                    errorMessage.classList.add('hidden');  // Hide any error message
+                    mainContent.classList.remove('hidden');  // Show the main content
+                    form.style.display = 'none';  // Hide the form after successful login
+                } else {
+                    errorMessage.classList.remove('hidden');  // Show error message
+                    document.getElementById('passwordInput').value = '';  // Clear the input field
+                }
+            });
+        });
+    </script>
+</body>
+</html>
